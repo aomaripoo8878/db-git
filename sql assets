@@ -1,0 +1,13 @@
+CREATE TABLE assets (
+    asset_id INT AUTO_INCREMENT PRIMARY KEY,          -- รหัสทรัพย์สิน
+    asset_code VARCHAR(50) NOT NULL UNIQUE,           -- รหัสกำกับ เช่น ASSET-001
+    asset_name VARCHAR(255) NOT NULL,                 -- ชื่อทรัพย์สิน
+    category_name VARCHAR(100) NOT NULL,              -- ประเภททรัพย์สิน
+    purchase_date DATE,                               -- วันที่ซื้อ
+    purchase_price DECIMAL(10,2),                     -- ราคาซื้อ
+    location_name VARCHAR(100) NOT NULL,              -- สถานที่เก็บ
+    status_name VARCHAR(50) NOT NULL,                 -- สถานะ (ใช้งาน / เสีย / จำหน่ายแล้ว)
+    description TEXT,                                 -- รายละเอียด
+    image_path VARCHAR(255),                          -- ที่อยู่ไฟล์รูปภาพ (เช่น uploads/image.jpg)
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP    -- วันที่บันทึก
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
